@@ -7,7 +7,18 @@ import ContactSplit from '@/components/sections/contact/ContactSplit';
 export default function AuthPage() {
   const [mode, setMode] = useState<'login' | 'signup'>('login');
   return (
-    <ThemeProvider>
+    <ThemeProvider
+      defaultButtonVariant="text-stagger"
+      defaultTextAnimation="entrance-slide"
+      borderRadius="rounded"
+      contentWidth="medium"
+      sizing="medium"
+      background="circleGradient"
+      cardStyle="glass-elevated"
+      primaryButtonStyle="gradient"
+      secondaryButtonStyle="glass"
+      headingFontWeight="normal"
+    >
       <div className="min-h-screen flex items-center justify-center p-4">
         <div className="w-full max-w-md">
           <ContactSplit
@@ -15,6 +26,8 @@ export default function AuthPage() {
             title={mode === 'login' ? 'Welcome Back' : 'Join Epay Stock'}
             description={mode === 'login' ? 'Access your dashboard and start earning.' : 'Create an account to start your investment journey.'}
             buttonText={mode === 'login' ? 'Sign In' : 'Create Account'}
+            background={{ variant: 'plain' }}
+            useInvertedBackground={false}
             onSubmit={(email) => console.log(mode, email)}
           />
           <button 
