@@ -6,13 +6,25 @@ import { Wallet, TrendingUp, Award, ArrowUpCircle, ArrowDownCircle } from 'lucid
 
 export default function DashboardPage() {
   return (
-    <ThemeProvider>
+    <ThemeProvider
+      defaultButtonVariant="text-stagger"
+      defaultTextAnimation="entrance-slide"
+      borderRadius="rounded"
+      contentWidth="medium"
+      sizing="medium"
+      background="circleGradient"
+      cardStyle="glass-elevated"
+      primaryButtonStyle="gradient"
+      secondaryButtonStyle="glass"
+      headingFontWeight="normal"
+    >
       <div className="pt-24 pb-12 px-4">
         <MetricCardThree
           animationType="slide-up"
           textboxLayout="default"
           title="My Dashboard"
           description="Overview of your wallet and active investments."
+          useInvertedBackground={false}
           metrics={[
             { id: '1', icon: Wallet, title: 'Wallet Balance', value: '₦1,250,000' },
             { id: '2', icon: TrendingUp, title: 'Daily Earnings', value: '₦12,500' },
